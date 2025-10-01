@@ -1,0 +1,44 @@
+# frozen_string_literal: true
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: genz_development
+  username: postgres
+  password: postgres
+  host: localhost
+  port: 5432
+
+test:
+  <<: *default
+  database: genz_test
+  username: postgres
+  password: postgres
+  host: localhost
+  port: 5432
+#
+production:
+  primary: &primary_production
+    <<: *default
+    database: genz_production
+    username: postgres
+    password: postgres
+    host: localhost
+    port: 5432
+  cache:
+    <<: *primary_production
+    database: genz_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: genz_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: genz_production_cable
+    migrations_paths: db/cable_migrate
